@@ -1,0 +1,58 @@
+<header>
+  <div class="container header-content">
+    <a href="{% url 'index' %}">
+      <div class="logo">SANCHEZ <span>STORE</span></div></a
+    >
+    <div class="search-bar">
+      <input type="text" placeholder="Rechercher un produit..." />
+      <button><i class="fas fa-search"></i></button>
+    </div>
+    {% if user.is_authenticated %} <button><a href="#" style="margin-right: 5px;"><i class="far fa-user "></i></a> <br> {{user.username}} connected</button>
+    <button title="s'inscrire" class="connect">
+      <a href="{% url 'logout' %}">Deconnexion</a>
+    </button>
+    {% else %}
+    <button title="s'inscrire" class="connect">
+      <a href="{% url 'sign' %}">S'inscrire</a>
+    </button>
+    <button title="s'inscrire">
+      <a href="{% url 'login' %}" class="connect">Se connecter</a>
+    </button>
+    {% endif %}
+    
+    <div class="user-menu">
+       <button id="menu-btn"><i class="fas fa-bars" ></i></button>
+     
+      {% if user.cart %}
+
+      <button><a href="{% url 'cart' %}"  ><i class="fas fa-shopping-cart"></i><span class="badge">{{ user.cart.orders.count }}</span></a></button>
+       {% endif %}
+    </div>
+
+   
+    <!-- <div class="cart-modal" id="cartModal">
+      <div class="cart-content">
+        <span class="close-modal">&times;</span>
+        <h2>Mon Panier</h2>
+        <div class="cart-items">
+          <p>Votre panier est vide.</p>
+        </div>
+        <div class="cart-footer">
+          <div class="total">Total: <span>0€</span></div>
+          <button class="btn-add">Passer à la commande</button>
+        </div>
+      </div>
+    </div> -->
+  </div>
+  <div >
+    <nav>
+      <ul class="container nav-links">
+        <li><a href="#">Smartphones</a></li>
+        <li><a href="#" >Ordinateurs</a></li>
+        <li><a href="#">Audio</a></li>
+        <li><a href="#">Gaming</a></li>
+        <li><a href="#" class="promo">Promos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

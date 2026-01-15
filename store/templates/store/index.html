@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% include 'store/hero.html' %}
+<section class="products container">
+  <h2 class="section-title">Nos meilleures ventes</h2>
+  <div class="product-grid">
+    {% for prod in products %}
+    <div class="product-card">
+      <div class="product-img">
+        <img src="{{prod.thumbnail.url}}" alt="Casque" />
+      </div>
+      <h3>{{prod.name}}</h3>
+      <p>{{prod.description}}</p>
+      <div class="rating">⭐⭐⭐⭐<span>(50)</span></div>
+      <p class="price">
+        {{prod.price}}€ <span class="old-price">{{prod.price}}</span>
+      </p>
+      <button class="btn-add">
+        <a href="{% url 'product' slug=prod.slug %}">voir l'article</a>
+      </button>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

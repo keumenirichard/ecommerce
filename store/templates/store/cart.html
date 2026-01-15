@@ -1,0 +1,18 @@
+{% extends "base.html" %} {% block content %} 
+<section class="ecran container">
+  <div>
+  {% for order in orders %}
+ <div class="product-card">
+   <h2>{{order.product.name}}</h2>
+ <div class="product-img">
+  <img src="{{order.product.thumbnail.url}}" alt="{{order.product.name}}" />
+ </div>
+ <h2>{{ order.quantity }} dans le panier</h2>
+ </div>
+  {% endfor %}
+</div>
+<button class="btn-delete">
+  <a href="{% url 'delete_cart' %}">Supprimer le panier</a>
+</button>
+</section>
+ {% endblock %}

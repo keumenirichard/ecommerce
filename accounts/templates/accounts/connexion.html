@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- NOM USER: Albertini
+pw: 23mars2005 -->
+<section class="ecran bg-img">
+    <form action="" method="POST">
+    <h1>Connexion</h1>
+    {% csrf_token %}
+    <div>
+        <label for="username" class="label-name">Name</label>
+        <input type="text" name="username" id="name" placeholder="enter your name">
+    </div>
+     <div>
+        <label for="">PassWord</label>
+        <input type="password" name="password" id="password" placeholder="enter your password">
+    </div>
+    <button type="submit" class="btn">Se Connecter</button>
+</form>
+</section>
+{% endblock %}

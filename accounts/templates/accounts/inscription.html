@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="ecran bg-img">
+    <form action="" method="POST">
+        <h2>INSCRIPTION</h2>
+    {% csrf_token %}
+    <div>
+        <label for="username" class="label-name">Name</label>
+        <input type="text" name="username" id="name" placeholder="enter your name">
+    </div>
+     <div>
+        <label for="">PassWord</label>
+        <input type="password" name="password" id="name" placeholder="enter your password">
+    </div>
+    <button type="submit" class="btn">S'INSCRIRE</button>
+</form>
+</section>
+{% endblock %}
